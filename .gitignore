@@ -3,3 +3,9 @@ dev-assets/node_modules/
 *.log
 npm-debug.log*
 .DS_Store
+
+# Scratch directories created by the dev-assets tests (mkdtemp under dev-assets/).
+dev-assets/crash-*/
+dev-assets/smoke-*/
+dev-assets/beh-*/
+dev-assets/live-*/

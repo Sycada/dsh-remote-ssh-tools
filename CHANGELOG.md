@@ -1,5 +1,32 @@
 # Changelog
 
+## 0.1.8 — 2026-11-12
+
+### Fixed
+
+- **A failed SSH connection could kill the whole DSH host process.** `ssh2` emits
+  `'error'` **twice** for a single failed handshake: first the readyTimeout error
+  (`Timed out while waiting for handshake`, `level: 'client-timeout'`), then
+  `Connection lost before handshake` (`level: 'protocol'`, `fatal: true`) when the
+  underlying socket closes. Every connect site wired a single `once("error")`, so the
+  first emit was consumed and the second had no listener left — and `node:events`
+  turns an unhandled `'error'` into a fatal uncaught exception, which takes the host
+  down with it. All three connect sites (`ssh_run`, the interactive session, SFTP) now
+  install a permanent listener **before** `connect()` and settle `ready`/`error`
+  through a guarded one-shot promise, so a listener exists for the whole client
+  lifetime. Reproduced against a TCP server that accepts but never sends an SSH
+  banner; before the fix the call killed the process, after it the call returns
+  `ok:false` with the connection error and the process keeps running.
+- **Failed SFTP connects leaked an ssh2 client.** `connectSftp()` threw out of the
+  `ready` promise without tearing the client down, leaving a half-open connection
+  (and its socket, and its keepalive timer) alive per failure. It is now destroyed on
+  the error path.
+- **A fatal SFTP protocol error was another unhandled `'error'`.** `ssh2` emits
+  `'error'` on the SFTP stream itself (`doFatalSFTPError`) before destroying it; the
+  stream had no listener, so the same fatal-exception path applied. Operation results
+  still arrive through the per-call callbacks; the stream listener only stops the
+  emit from escaping.
+
 ## 0.1.7 — 2026-11-01
 
 ### Fixed
