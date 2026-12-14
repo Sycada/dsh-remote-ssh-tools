@@ -4,7 +4,7 @@ SSH session manager for **DeepSeek Harness** (incl. DSH Desktop). Save connectio
 profiles once; let the agent run commands, open interactive terminals, and move
 files — while secrets live only in the DSH credential center.
 
-Version: **0.1.8** · License: MIT · Changelog: [CHANGELOG.md](CHANGELOG.md)
+Version: **0.1.9** · License: MIT · Changelog: [CHANGELOG.md](CHANGELOG.md)
 
 ## Features
 
@@ -66,8 +66,14 @@ Never paste secrets into chat — pass `passwordRef`/refs; values live in the cr
 
 ## Compatibility
 
-Pure JS ssh2 + xterm terminal: Windows / macOS / Linux. Requires DSH **0.2.0-rc.1 ~ 0.2.x**, Node ≥ 20
+Pure JS ssh2 + xterm terminal: Windows / macOS / Linux. Requires DSH **0.2.0-rc.1 ~ 0.3.x**, Node ≥ 20
 (this plugin registers the DSH 0.2 `plugins.item` slot; 0.1.x used the removed `settings.plugin.item`).
+Verified against 0.3.0-rc.1: every host surface this plugin uses is unchanged
+(`defineTool` with its mandatory `output.render`, `ctx.tools.register`,
+`systemPrompt.section`, `credentials.*`, `slots.inject`/`slots.register`, the
+`plugins.item` slot, `locale.register`). All four routes declare `auth: 'anonymous'`
+explicitly, because routes default to `auth: 'required'` since DSH 0.2.2-rc.2; they keep
+authorizing themselves through the browser fence plus a per-session token.
 
 ## License
 

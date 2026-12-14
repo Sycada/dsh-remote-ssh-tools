@@ -1,5 +1,57 @@
 # Changelog
 
+## 0.1.9 — 2026-12-14
+
+### Fixed
+
+- **DSH 0.3.0-rc.1 refused the whole bundle as `incompatible-version`.** `dsh.engines.dsh`
+  read `>=0.2.0-rc.1 <0.3.0-0`, so the loader skipped the bundle entirely — no host
+  tools, no Settings card, no terminal page — while `enabled` still said `true`. The
+  range is now `>=0.2.0-rc.1 <0.4.0-0`: 0.2.x is still accepted, 0.3.0-rc.1 and 0.3.0
+  are accepted, and 0.4.0 onward is still rejected.
+- **The same narrowing in every host `peerDependencies` entry.** `dsh-tools`,
+  `dsh-client-locale`, `dsh-client-ui-plugin-manager`, `dsh-client-ui-primitives` and
+  `dsh-client-ui-slots` carried the identical `<0.3.0-0` ceiling. They are widened to
+  `<0.4.0-0` so the two declarations cannot disagree again. Note that `engines.dsh`
+  alone decides admission when present; the peers are kept consistent for readers and
+  for hosts that consult them.
+- **Every route depended on the host's route-auth default.** Since DSH 0.2.2-rc.2
+  `webServer.register` / `registerUpgrade` default to `auth: 'required'`, so a handler
+  written against the older implicit-public policy would start answering 503 (no token
+  provider) or 401/403. All four registrations — the REST prefix, the terminal page, the
+  asset prefix, and the terminal WebSocket upgrade — now declare `auth: 'anonymous'`
+  explicitly. They keep authorizing themselves: the browser fence (loopback or
+  `cfg.trustedHosts`) for all four, plus the per-session random token for the page and
+  its WebSocket. The page is opened from a side-card iframe whose URL carries that
+  session token, not a host credential, so `required` would have broken it.
+- **The card reported a hardcoded version.** `getState()` answered the literal `0.1.8`,
+  so the readout could not follow a release bump. It now reads `version` from
+  the package manifest at load time and falls back to an empty string when the manifest
+  is unreadable, keeping the API answering.
+
+### Verified
+
+- Against the running `0.3.0-rc.1`: `defineTool` and its mandatory
+  `output { schema, render }`, `ctx.tools.register`, `systemPrompt.section({ name,
+  order, text })`, `credentials.resolve/set/unset`, `slots.inject` + `slots.register`,
+  the `plugins.item` slot, `locale.register/bind`, `ui.Input`, the
+  `window.__ModuleLoader__.load` bundle wrapper, and every React API the client half
+  calls are all present and unchanged. No `cordis_inspect` service, slot, or package
+  subpath this plugin uses was removed between 0.2.x and 0.3.0-rc.1.
+- Tool schemas stay inside the supported JSON Schema subset
+  (type/oneOf/properties/required/additionalProperties/items/enum/const plus
+  annotations); no unsupported keyword such as `pattern` or `$ref` is used.
+- All five modules import cleanly, store CRUD works, and the fence still admits
+  loopback, rejects an untrusted host, and honours `trustedHosts`.
+
+### Note
+
+- `client.js` keeps `require('@deepseek-ai/dsh-client-ui-primitives')` on the package
+  root rather than `/client`. That root spelling is a compatibility commitment DSH
+  pins by test (0.2.3-alpha.2 made these packages dynamic with `immediately: true`
+  while keeping the browser's root `require` equivalent to `/client`). Switching to
+  `/client` is the recommended specifier for new code, not a required migration.
+
 ## 0.1.8 — 2026-11-12
 
 ### Fixed
