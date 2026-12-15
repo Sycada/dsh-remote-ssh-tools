@@ -2,7 +2,7 @@
 
 为 **DeepSeek Harness**（含 DSH Desktop）而生的 SSH 会话管理插件：集中保存连接档案，让 Agent 能一键连服务器执行命令、开交互终端、传文件——所有秘密只存 DSH 凭据中心，界面与对话中永不出现明文。
 
-版本：**0.1.9** · License：MIT · 更新日志见 [CHANGELOG.md](CHANGELOG.md)
+版本：**0.1.10** · License：MIT · 更新日志见 [CHANGELOG.md](CHANGELOG.md)
 
 ## 功能一览
 
@@ -132,8 +132,8 @@
 
 - 依赖 DSH（含 Desktop）**0.2.0-rc.1 ~ 0.3.x**；Node ≥ 20。
   为什么不是更早的版本：本插件注册的是 DSH 0.2 的 `plugins.item` 插槽（0.1.x 用的是已移除的
-  `settings.plugin.item`），`dsh.engines.dsh` 已按此声明，插件商店会据此判定兼容性。
-- 0.3.0-rc.1 已实测：本插件用到的宿主接口（`defineTool` 及其必填的 `output.render`、
+  `settings.plugin.item`），顶层 `engines.dsh` 已按此声明，宿主与插件商店会据此判定兼容性。
+- 0.3.0-rc.1 / 0.3.0-rc.2 已实测：本插件用到的宿主接口（`defineTool` 及其必填的 `output.render`、
   `ctx.tools.register`、`systemPrompt.section`、`credentials.*`、`slots.inject`/`slots.register`、
   `plugins.item` 插槽、`locale.register`）均未改动。四条路由显式声明 `auth: 'anonymous'`，
   因为自 DSH 0.2.2-rc.2 起路由默认 `auth: 'required'`；授权仍由自身承担

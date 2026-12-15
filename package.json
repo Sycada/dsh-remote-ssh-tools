@@ -1,6 +1,6 @@
 {
   "name": "dsh-remote-ssh-tools",
-  "version": "0.1.9",
+  "version": "0.1.10",
   "description": "SSH session manager for DeepSeek Harness: connection profiles, non-interactive ssh_run for the agent, and interactive terminals (node-pty + OpenSSH, xterm over WebSocket).",
   "type": "module",
   "main": "lib/index.js",
@@ -35,7 +35,8 @@
   ],
   "license": "MIT",
   "engines": {
-    "node": ">=20"
+    "node": ">=20",
+    "dsh": ">=0.2.0-rc.1 <0.4.0-0"
   },
   "dependencies": {
     "ssh2": "^1.16.0",
@@ -60,9 +61,6 @@
         "@deepseek-ai/dsh-client-ui-plugin-manager"
       ],
       "platform": "web"
-    },
-    "engines": {
-      "dsh": ">=0.2.0-rc.1 <0.4.0-0"
     }
   },
   "repository": {

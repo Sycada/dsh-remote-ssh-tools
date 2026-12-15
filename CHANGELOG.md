@@ -1,5 +1,27 @@
 # Changelog
 
+## 0.1.10 — 2026-12-15
+
+### Fixed
+
+- **The DSH requirement now lives where DSH actually reads it.** `unmetRequirements()`
+  in `@deepseek-ai/dsh-app-boot` reads the top-level `engines.dsh`; the nested
+  `dsh.engines.dsh` was never consulted. Admission therefore rested on the
+  `peerDependencies` fallback all along — which is why 0.1.8 was refused with five
+  peer requirements rather than an `engines.dsh` mismatch. The range
+  `>=0.2.0-rc.1 <0.4.0-0` is now in top-level `engines.dsh`, the ineffective nested
+  block is removed, and the five host peers stay aligned at the same range. The host
+  and dsh-plugin-sync evaluate the top-level field; the market reads top-level first
+  and falls back to the nested one, so nothing depends on the removed block.
+
+### Verified
+
+- Against the running `0.3.0-rc.2`: top-level `engines.dsh` accepts 0.2.0-rc.1 through
+  0.3.x and rejects 0.4.0 onward; the host's `unmetRequirements()` reports no unmet
+  requirement, dsh-plugin-sync's `checkDeclarationCompatibility()` reports no
+  incompatible plugin, and the previously active 0.1.9 build was confirmed loaded and
+  working in the same runtime.
+
 ## 0.1.9 — 2026-12-14
 
 ### Fixed
