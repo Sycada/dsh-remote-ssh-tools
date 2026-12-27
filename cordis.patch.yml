@@ -3,7 +3,7 @@
 # under ~/.dsh/dsh-remote-ssh-tools/ (profiles + host-key cache, no secrets) and
 # secrets are stored through the DSH credentials center (~/.dsh/.credentials.yaml).
 # Agent tools: ssh_profile_* / ssh_run / ssh_session_*.
-# Client UI: Settings > Plugins > Remote SSH (profiles card) + a self-hosted
+# Client UI: Plugins > Installed > Remote SSH > Settings (profiles card) + a self-hosted
 # xterm terminal page opened via the built-in sidebar (sidebar_open).
 - insert:
     - id: dsh-remote-ssh-tools

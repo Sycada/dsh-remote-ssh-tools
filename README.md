@@ -11,7 +11,7 @@
 - **Agent 一键执行（ssh_run）**
   对话里说"连生产服务器跑 df -h"，Agent 自动选档案执行并返回输出；支持退出码、stderr、超时、输出截断、主机密钥校验。
 - **交互式终端**
-  在设置页点"打开终端"，或在对话里让 Agent 用 `ssh_session_open` 打开——浏览器内 xterm 终端直连远端 shell，支持窗口缩放，会话跨页面刷新保活，关闭即结束远端会话。
+  在远程 SSH 档案页点"打开终端"，或在对话里让 Agent 用 `ssh_session_open` 打开——浏览器内 xterm 终端直连远端 shell，支持窗口缩放，会话跨页面刷新保活，关闭即结束远端会话。
 - **文件传输（SFTP）**
   `ssh_sftp_upload / ssh_sftp_download / ssh_sftp_list`，上传可自动创建远端目录，下载默认防覆盖。
 - **凭据安全**
@@ -58,11 +58,11 @@
 
 > 客户端模块由 DSH 自动发现并按内容哈希提供，无需重建 Harness 的 Web 壳。
 
-安装后：设置左侧导航出现 **Remote SSH** 页面；Settings → Plugins 出现可折叠的 Remote SSH 卡片。
+安装后：打开 **插件 → 已安装 → 远程 SSH → 设置**，可看到档案管理卡片（DSH 0.4）。
 
 ## 快速开始
 
-1. 打开 **Settings → Remote SSH** → **新建档案**：填名称、主机、端口(默认22)、用户、认证方式。
+1. 打开 **插件 → 已安装 → 远程 SSH → 设置** → **新建档案**：填名称、主机、端口(默认22)、用户、认证方式。
 2. 保存后，在下方 **设置凭据** 中为该档案保存密码/私钥口令（值进入 DSH 凭据中心，不回显）。
 3. 点 **测试** 验证连通。
 4. 三种用法随你选：
@@ -123,23 +123,21 @@
 
 ## FAQ
 
-- **提示 "no password available … set credential"**：该档案密码尚未在凭据中心/环境变量中设置——到 Remote SSH 设置页的"设置凭据"区填写，或设置同名环境变量。
+- **提示 "no password available … set credential"**：该档案密码尚未在凭据中心/环境变量中设置——到 Remote SSH 档案页的"设置凭据"区填写，或设置同名环境变量。
 - **终端一直打不开/白屏**：请确保重启过 profile（客户端与宿主端代码随重启加载）；仍异常时把该窗口 DevTools 控制台报错发来。
 - **agent 转发（ssh -A）**：v0.1 交互引擎暂不支持，后续可作为可选模式。
 - **能否连跳板机/做端口转发**：规划中（v0.2+）。
 
 ## 兼容性
 
-- 依赖 DSH（含 Desktop）**0.2.0-rc.1 ~ 0.4.x**；Node ≥ 20。
-  为什么不是更早的版本：本插件注册的是 DSH 0.2 的 `plugins.item` 插槽（0.1.x 用的是已移除的
-  `settings.plugin.item`），顶层 `engines.dsh` 已按此声明，宿主与插件商店会据此判定兼容性。
-- 0.4.0-rc.1 已实测：本插件用到的宿主接口（`defineTool` 及其必填的 `output.render`、
-  `ctx.tools.register`、`systemPrompt.section`、`credentials.resolve/set/unset`、
-  `slots.inject`/`slots.register`、`plugins.item` 插槽、`locale.register`）均未改动，
-  13 个 SSH 工具、三条 HTTP 路由与 WebSocket 升级路由均能注册，状态路由返回 200；
-  0.3.0-rc.1 / 0.3.0-rc.2 的兼容声明保持不变。四条路由显式声明 `auth: 'anonymous'`，
-  因为自 DSH 0.2.2-rc.2 起路由默认 `auth: 'required'`；授权仍由自身承担
-  （浏览器 fence + 终端页/WebSocket 的会话随机 token）。
+- 依赖 DSH（含 Desktop）**0.2.0-rc.1 ~ 0.4.x**；Node ≥ 20。顶层 `engines.dsh` 已按此声明，
+  宿主与插件商店会据此判定兼容性。
+- 0.4.0-rc.1 已实测：设置卡片注册到 DSH 0.4 的 `plugins.bundle.config`（key 为包名）与
+  `plugins.row.config`（key 为 `包名#行 id`），入口为 **插件 → 已安装 → 远程 SSH → 设置**；
+  `plugins.item` 只列出官方插件，本插件不再注册它。DSH 0.2/0.3 没有上述两个新槽位，
+  旧版宿主上不显示设置卡片，Agent 工具与 HTTP/WS 路由仍按原接口工作。
+- 四条路由显式声明 `auth: 'anonymous'`，因为自 DSH 0.2.2-rc.2 起路由默认 `auth: 'required'`；
+  授权仍由自身承担（浏览器 fence + 终端页/WebSocket 的会话随机 token）。
 - 执行引擎为纯 JS ssh2 + xterm，Windows / macOS / Linux 均可运行交互终端。
 
 ## License

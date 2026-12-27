@@ -31,11 +31,11 @@ unclaimed). Note: a different project (Yan-Zero/dsh-remote-ssh) owns the npm pac
 Run `pnpm install` in the profile dir, then **restart DSH**. For local iteration use a
 `file:` specifier pointing at a source checkout.
 
-After restart: Settings → left nav shows **Remote SSH**; Settings → Plugins lists a collapsible Remote SSH card.
+After restart, open **Plugins → Installed → Remote SSH → Settings** to manage profiles (DSH 0.4).
 
 ## Quick start
 
-1. **Settings → Remote SSH → New profile** (name/host/port/user/auth).
+1. **Plugins → Installed → Remote SSH → Settings → New profile** (name/host/port/user/auth).
 2. Save, then set its password/passphrase under **Set credentials**.
 3. Click **Test**.
 4. Use it: ask the agent to run `uptime` on the profile, open a terminal
@@ -66,16 +66,14 @@ Never paste secrets into chat — pass `passwordRef`/refs; values live in the cr
 
 ## Compatibility
 
-Pure JS ssh2 + xterm terminal: Windows / macOS / Linux. Requires DSH **0.2.0-rc.1 ~ 0.4.x**, Node ≥ 20
-(this plugin registers the DSH 0.2 `plugins.item` slot; 0.1.x used the removed `settings.plugin.item`).
-Verified against 0.4.0-rc.1 (and previously 0.3.0-rc.1 / 0.3.0-rc.2): every host surface this
-plugin uses is unchanged (`defineTool` with its mandatory `output.render`,
-`ctx.tools.register`, `systemPrompt.section`, `credentials.resolve/set/unset`,
-`slots.inject`/`slots.register`, the `plugins.item` slot, `locale.register`). All 13 SSH tools,
-the three HTTP routes and the WebSocket upgrade route register, and the state route answers 200.
-All four routes declare `auth: 'anonymous'` explicitly, because routes default to
-`auth: 'required'` since DSH 0.2.2-rc.2; they keep authorizing themselves through the browser
-fence plus a per-session token.
+Pure JS ssh2 + xterm terminal: Windows / macOS / Linux. Requires DSH **0.2.0-rc.1 ~ 0.4.x**, Node ≥ 20.
+On DSH 0.4 the settings card registers in `plugins.bundle.config` (key: package name) and
+`plugins.row.config` (key: `<package name>#<row id>`), so the entry is **Plugins → Installed →
+Remote SSH → Settings**; `plugins.item` is the official-plugin list and is no longer registered.
+DSH 0.2/0.3 lack these two keyed slots, so the settings card does not appear there; the Agent
+tools and HTTP/WS routes keep their existing interfaces. All four routes declare `auth: 'anonymous'`
+explicitly, because routes default to `auth: 'required'` since DSH 0.2.2-rc.2; they keep
+authorizing themselves through the browser fence plus a per-session token.
 
 ## License
 

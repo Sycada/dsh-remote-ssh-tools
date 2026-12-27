@@ -34,3 +34,13 @@ run the same test against another build:
 
 `DSH_CRASH_TEST_NO_HANDLER=1` skips the `uncaughtException` net, which proves
 the failure is fatal rather than merely reported.
+
+## client-contract-test.cjs
+
+Static contract check for the browser bundle. It asserts the client registers
+`plugins.bundle.config` and `plugins.row.config` with the package name and
+`<package>#<row id>` keys, and no longer registers the official `plugins.item`
+slot. It only reads `lib/client.js`, `package.json` and `cordis.patch.yml`, so no
+node_modules junction is needed:
+
+    node dev-assets/client-contract-test.cjs

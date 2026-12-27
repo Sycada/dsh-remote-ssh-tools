@@ -1,5 +1,38 @@
 # Changelog
 
+## 0.1.12 — 2026-12-27
+
+### Fixed
+
+- **The Remote SSH settings page was empty under “Plugins → Installed”.** DSH
+  0.4.0-rc.1 renders an installed bundle's configuration from the keyed
+  `plugins.bundle.config` slot (key: package name) and a bundle row's page from
+  `plugins.row.config` (key: `<package name>#<row id>`). The client registered
+  only `plugins.item`, which is now the official-plugin list, so the installed
+  bundle's settings page had no configuration to show. The client now registers
+  `Card` in both `plugins.bundle.config` and `plugins.row.config` and drops
+  `plugins.item`. The keys are `dsh-remote-ssh-tools` and
+  `dsh-remote-ssh-tools#dsh-remote-ssh-tools` (the package name and the row id
+  in `cordis.patch.yml` are both `dsh-remote-ssh-tools`).
+
+### Verified
+
+- Live `Slots.listSubTree` on 0.4.0-rc.1 confirms both target slots are keyed
+  and declare `PluginConfigViewProps` (`view: 'summary' | 'page'`, optional
+  `form`), matching the existing `Card` component. The bundle key is the
+  package name and the row key is the package name plus `#` plus the row id.
+- `node dev-assets/client-contract-test.cjs` passes; a client factory replay
+  probe registers both slots with the expected keys and no `plugins.item`
+  registration.
+- `dev-assets/smoke-test.cjs`, `behavior-test.cjs` and `crash-test.cjs` keep
+  their previous passing exit codes.
+
+### Note
+
+- DSH 0.2/0.3 do not declare these two keyed slots, so the settings card does
+  not mount there; the Agent tools and HTTP/WS routes are unchanged. The
+  `engines.dsh` range stays `>=0.2.0-rc.1 <0.5.0-0`.
+
 ## 0.1.11 — 2026-12-27
 
 ### Fixed
