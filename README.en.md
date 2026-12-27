@@ -66,14 +66,16 @@ Never paste secrets into chat — pass `passwordRef`/refs; values live in the cr
 
 ## Compatibility
 
-Pure JS ssh2 + xterm terminal: Windows / macOS / Linux. Requires DSH **0.2.0-rc.1 ~ 0.3.x**, Node ≥ 20
+Pure JS ssh2 + xterm terminal: Windows / macOS / Linux. Requires DSH **0.2.0-rc.1 ~ 0.4.x**, Node ≥ 20
 (this plugin registers the DSH 0.2 `plugins.item` slot; 0.1.x used the removed `settings.plugin.item`).
-Verified against 0.3.0-rc.1 and 0.3.0-rc.2: every host surface this plugin uses is unchanged
-(`defineTool` with its mandatory `output.render`, `ctx.tools.register`,
-`systemPrompt.section`, `credentials.*`, `slots.inject`/`slots.register`, the
-`plugins.item` slot, `locale.register`). All four routes declare `auth: 'anonymous'`
-explicitly, because routes default to `auth: 'required'` since DSH 0.2.2-rc.2; they keep
-authorizing themselves through the browser fence plus a per-session token.
+Verified against 0.4.0-rc.1 (and previously 0.3.0-rc.1 / 0.3.0-rc.2): every host surface this
+plugin uses is unchanged (`defineTool` with its mandatory `output.render`,
+`ctx.tools.register`, `systemPrompt.section`, `credentials.resolve/set/unset`,
+`slots.inject`/`slots.register`, the `plugins.item` slot, `locale.register`). All 13 SSH tools,
+the three HTTP routes and the WebSocket upgrade route register, and the state route answers 200.
+All four routes declare `auth: 'anonymous'` explicitly, because routes default to
+`auth: 'required'` since DSH 0.2.2-rc.2; they keep authorizing themselves through the browser
+fence plus a per-session token.
 
 ## License
 

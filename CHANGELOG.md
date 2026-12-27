@@ -1,5 +1,38 @@
 # Changelog
 
+## 0.1.11 — 2026-12-27
+
+### Fixed
+
+- **DSH 0.4.0-rc.1 refused the bundle as `incompatible-version`.** The top-level
+  `engines.dsh` read `>=0.2.0-rc.1 <0.4.0-0`, so the 0.4 line was rejected before
+  the host could consider loading the plugin. The range is now
+  `>=0.2.0-rc.1 <0.5.0-0`: 0.2.x and 0.3.x stay accepted, 0.4.0-rc.1 and 0.4.x
+  are accepted, and 0.5.0 prereleases onward are rejected. The five host
+  `peerDependencies` carry the same range for alignment; `engines.dsh` alone
+  decides admission.
+
+### Verified
+
+- Against the running `0.4.0-rc.1`, the upgrade guides from `v0.3.0-rc.2` through
+  `v0.4.0-alpha.3` contain no item that reaches a surface this plugin uses. The
+  live contracts still provide `webServer.register`/`registerUpgrade` with
+  `auth: 'anonymous'`, `systemPrompt.section`, `credentials.resolve/set/unset`
+  (`resolve` answers `{ value, source }`, which `resolveRef()` already consumed),
+  `slots.inject`/`register` with `locale` and `inject`, and `locale.register`/`bind`.
+  The `plugins.item` slot is still declared.
+- Loading the unchanged 0.1.10 code against the running `@deepseek-ai/dsh-tools`:
+  `defineTool` accepts and registers all 13 SSH tools, the three HTTP routes and
+  the WebSocket upgrade register, the state route answers 200 with the manifest
+  version, and the client factory evaluates with
+  `@deepseek-ai/dsh-client-ui-primitives` still exporting `Input`. The client
+  half reaches `locale.register` (zh/en dictionaries) and `slots.register` for
+  `plugins.item` with the shapes the live services declare.
+- The host's `evaluatePluginCompatibility()` accepts the new manifest at
+  `0.4.0-rc.1` and still accepts `0.2.0-rc.1` / `0.3.0-rc.2`, while rejecting
+  `0.5.0-rc.1`. The old manifest reproduces the refusal at `0.4.0-rc.1` with
+  `{"engines.dsh":">=0.2.0-rc.1 <0.4.0-0"}`.
+
 ## 0.1.10 — 2026-12-15
 
 ### Fixed

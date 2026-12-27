@@ -130,12 +130,14 @@
 
 ## 兼容性
 
-- 依赖 DSH（含 Desktop）**0.2.0-rc.1 ~ 0.3.x**；Node ≥ 20。
+- 依赖 DSH（含 Desktop）**0.2.0-rc.1 ~ 0.4.x**；Node ≥ 20。
   为什么不是更早的版本：本插件注册的是 DSH 0.2 的 `plugins.item` 插槽（0.1.x 用的是已移除的
   `settings.plugin.item`），顶层 `engines.dsh` 已按此声明，宿主与插件商店会据此判定兼容性。
-- 0.3.0-rc.1 / 0.3.0-rc.2 已实测：本插件用到的宿主接口（`defineTool` 及其必填的 `output.render`、
-  `ctx.tools.register`、`systemPrompt.section`、`credentials.*`、`slots.inject`/`slots.register`、
-  `plugins.item` 插槽、`locale.register`）均未改动。四条路由显式声明 `auth: 'anonymous'`，
+- 0.4.0-rc.1 已实测：本插件用到的宿主接口（`defineTool` 及其必填的 `output.render`、
+  `ctx.tools.register`、`systemPrompt.section`、`credentials.resolve/set/unset`、
+  `slots.inject`/`slots.register`、`plugins.item` 插槽、`locale.register`）均未改动，
+  13 个 SSH 工具、三条 HTTP 路由与 WebSocket 升级路由均能注册，状态路由返回 200；
+  0.3.0-rc.1 / 0.3.0-rc.2 的兼容声明保持不变。四条路由显式声明 `auth: 'anonymous'`，
   因为自 DSH 0.2.2-rc.2 起路由默认 `auth: 'required'`；授权仍由自身承担
   （浏览器 fence + 终端页/WebSocket 的会话随机 token）。
 - 执行引擎为纯 JS ssh2 + xterm，Windows / macOS / Linux 均可运行交互终端。

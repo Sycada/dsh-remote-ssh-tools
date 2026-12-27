@@ -1,6 +1,6 @@
 {
   "name": "dsh-remote-ssh-tools",
-  "version": "0.1.10",
+  "version": "0.1.11",
   "description": "SSH session manager for DeepSeek Harness: connection profiles, non-interactive ssh_run for the agent, and interactive terminals (node-pty + OpenSSH, xterm over WebSocket).",
   "type": "module",
   "main": "lib/index.js",
@@ -36,7 +36,7 @@
   "license": "MIT",
   "engines": {
     "node": ">=20",
-    "dsh": ">=0.2.0-rc.1 <0.4.0-0"
+    "dsh": ">=0.2.0-rc.1 <0.5.0-0"
   },
   "dependencies": {
     "ssh2": "^1.16.0",
@@ -44,11 +44,11 @@
   },
   "peerDependencies": {
     "@deepseek-ai/cordis": "^4.0.1",
-    "@deepseek-ai/dsh-tools": ">=0.2.0-rc.1 <0.4.0-0",
-    "@deepseek-ai/dsh-client-locale": ">=0.2.0-rc.1 <0.4.0-0",
-    "@deepseek-ai/dsh-client-ui-plugin-manager": ">=0.2.0-rc.1 <0.4.0-0",
-    "@deepseek-ai/dsh-client-ui-primitives": ">=0.2.0-rc.1 <0.4.0-0",
-    "@deepseek-ai/dsh-client-ui-slots": ">=0.2.0-rc.1 <0.4.0-0"
+    "@deepseek-ai/dsh-tools": ">=0.2.0-rc.1 <0.5.0-0",
+    "@deepseek-ai/dsh-client-locale": ">=0.2.0-rc.1 <0.5.0-0",
+    "@deepseek-ai/dsh-client-ui-plugin-manager": ">=0.2.0-rc.1 <0.5.0-0",
+    "@deepseek-ai/dsh-client-ui-primitives": ">=0.2.0-rc.1 <0.5.0-0",
+    "@deepseek-ai/dsh-client-ui-slots": ">=0.2.0-rc.1 <0.5.0-0"
   },
   "dsh": {
     "bundle": {
